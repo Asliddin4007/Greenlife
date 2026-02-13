@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Green Life — Chiqindisiz kelajak</title>
+    <meta name="description"
+        content="Green Life — Chiqindisiz kelajak: milliy qadriyatlar va zamonaviy texnologiyalar uyg‘unligida." />
+    <style>
+        :root {
+            --bg: #07120f;
+            --panel: rgba(255, 255, 255, .06);
+            --panel2: rgba(255, 255, 255, .08);
+            --stroke: rgba(255, 255, 255, .12);
+            --text: rgba(255, 255, 255, .92);
+            --muted: rgba(255, 255, 255, .68);
+            --muted2: rgba(255, 255, 255, .55);
+            --brand: #22c55e;
+            --brand2: #14b8a6;
+            --warn: #f59e0b;
+            --danger: #fb7185;
+            --shadow: 0 18px 55px rgba(0, 0, 0, .45);
+            --radius: 18px;
+            --radius2: 24px;
+            --max: 1160px;
+            --ring: 0 0 0 6px rgba(34, 197, 94, .12);
+            --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            color: var(--text);
+            background: url('splash_bg.png') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        .blur-orb {
+            position: absolute;
+            inset: auto;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: .26;
+            pointer-events: none;
+            background: radial-gradient(circle at 30% 30%, rgba(34, 197, 94, .9), rgba(20, 184, 166, .6), transparent 70%);
+            top: -140px;
+            right: -180px;
+            transform: rotate(18deg);
+        }
+
+        /* Removed grid-bg */
+        /* .grid-bg { ... } */
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(7, 18, 15, .55);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .topbar .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 0;
+        }
+
+        .brandmark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 1), rgba(20, 184, 166, 1));
+            box-shadow: 0 10px 30px rgba(34, 197, 94, .18);
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .22);
+        }
+
+        .logo svg {
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25))
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav a {
+            font-size: 13px;
+            padding: 8px 10px;
+            color: var(--muted);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: .2s ease;
+        }
+
+        .nav a:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .04);
+        }
+
+        @media (max-width: 980px) {
+            .menu-toggle {
+                display: grid !important;
+            }
+        }
+
+        .cta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .05);
+            color: var(--text);
+            font-weight: 650;
+            font-size: 13px;
+            transition: .2s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, .07);
+            border-color: rgba(255, 255, 255, .16)
+        }
+
+        .btn.primary {
+            border-color: rgba(34, 197, 94, .45);
+            background: linear-gradient(135deg, rgba(34, 197, 94, .22), rgba(20, 184, 166, .18));
+        }
+
+        .btn.primary:hover {
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, .10)
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 64px 0 24px;
+            background: linear-gradient(rgba(7, 18, 15, 0.85), rgba(7, 18, 15, 0.75)), url('hero_eco.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .hero-card {
+            border-radius: var(--radius2);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: var(--shadow);
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            border-radius: 999px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .78);
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .04);
+            width: fit-content;
+        }
+
+        .pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--brand);
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, .12);
+        }
+
+        h1 {
+            margin: 14px 0 10px;
+            font-size: clamp(30px, 3.8vw, 52px);
+            line-height: 1.05;
+            letter-spacing: -.7px;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 16px;
+            max-width: 62ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .hero-mini {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 12px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .stat {
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .10);
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .stat .ico {
+            width: 42px;
+            height: 42px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: linear-gradient(135deg, rgba(34, 197, 94, .18), rgba(20, 184, 166, .12));
+        }
+
+        .stat b {
+            display: block;
+            font-size: 18px;
+            letter-spacing: -.2px
+        }
+
+        .stat span {
+            display: block;
+            font-size: 12px;
+            color: var(--muted2);
+            margin-top: 2px
+        }
+
+        /* Sections */
+        section {
+            padding: 26px 0
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .kicker {
+            color: rgba(34, 197, 94, .92);
+            font-weight: 750;
+            letter-spacing: .2px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 6px 0 0;
+            font-size: clamp(22px, 2.2vw, 30px);
+            letter-spacing: -.3px;
+        }
+
+        .lead {
+            color: var(--muted);
+            margin: 8px 0 0;
+            line-height: 1.6
+        }
+
+        .card {
+            border-radius: var(--radius2);
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .10);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
+            padding: 16px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 14px;
+        }
+
+        .col-6 {
+            grid-column: span 6
+        }
+
+        .col-4 {
+            grid-column: span 4
+        }
+
+        .col-8 {
+            grid-column: span 8
+        }
+
+        .col-12 {
+            grid-column: span 12
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .03);
+            color: rgba(235, 235, 235, 0.8);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .tag .mini-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .list {
+            margin: 10px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .tick {
+            width: 22px;
+            height: 22px;
+            border-radius: 8px;
+            background: rgba(34, 197, 94, .15);
+            border: 1px solid rgba(34, 197, 94, .35);
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            margin-top: 1px;
+        }
+
+        /* How it works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        .step {
+            padding: 16px;
+            border-radius: var(--radius2);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .03));
+            border: 1px solid rgba(255, 255, 255, .10);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step .num {
+            width: 40px;
+            height: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .05);
+            display: grid;
+            place-items: center;
+            font-weight: 850;
+            letter-spacing: -.2px;
+        }
+
+        .step h3 {
+            margin: 10px 0 6px;
+            font-size: 16px
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 13px
+        }
+
+        .step img,
+        .card img {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover img,
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+        /* 7 categories */
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px
+        }
+
+        .cat {
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            padding: 12px 10px;
+            text-align: center;
+            min-height: 104px;
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+
+        .swatch {
+            width: 34px;
+            height: 34px;
+            border-radius: 14px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, .20);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+        }
+
+        .cat b {
+            font-size: 12.5px
+        }
+
+        .cat span {
+            font-size: 11px;
+            color: var(--muted2);
+            line-height: 1.35
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item .dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        .timeline-item.active .dot {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.2);
+        }
+
+        .kpi-box {
+            background: rgba(255, 255, 255, .03);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Demo section */
+        .demo {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .video-box {
+            border-radius: var(--radius2);
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .03);
+            overflow: hidden;
+            position: relative;
+            min-height: 260px;
+            display: grid;
+            place-items: center;
+        }
+
+        .video-box .hint {
+            text-align: center;
+            padding: 18px;
+            color: var(--muted);
+            max-width: 55ch;
+            line-height: 1.6;
+        }
+
+        .play {
+            width: 58px;
+            height: 58px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, .20);
+            background: linear-gradient(135deg, rgba(34, 197, 94, .22), rgba(20, 184, 166, .18));
+            display: grid;
+            place-items: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+            margin: 0 auto 10px;
+        }
+
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(0, 0, 0, .20);
+            font-size: 12px;
+            color: rgba(255, 255, 255, .75);
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 0 40px;
+            color: var(--muted2);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            margin-top: 10px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .demo {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .cats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .col-6,
+            .col-4,
+            .col-8 {
+                grid-column: span 12
+            }
+
+            .nav {
+                display: none
+            }
+
+            /* Mobile Nav Toggle */
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, .12);
+                background: rgba(255, 255, 255, .05);
+                color: var(--text);
+                cursor: pointer;
+            }
+
+            .nav-mobile {
+                position: fixed;
+                inset: 0;
+                background: var(--bg);
+                z-index: 100;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                padding: 40px;
+            }
+
+            .nav-mobile.active {
+                display: flex;
+            }
+
+            .nav-mobile a {
+                font-size: 20px;
+                font-weight: 600;
+                color: var(--muted);
+            }
+
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 30px;
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cats {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .cards {
+                gap: 10px;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding: 40px 0 20px;
+            }
+
+            .hero-card {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .stat {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+
+            .stat .ico {
+                margin: 0 auto;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: .55s ease
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* Chatbot */
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(34, 197, 94, .95), rgba(20, 184, 166, .90));
+            border: 2px solid rgba(255, 255, 255, .2);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            font-size: 28px;
+            box-shadow: 0 8px 24px rgba(34, 197, 94, .4);
+            z-index: 1000;
+            transition: transform .2s
+        }
+
+        #chatbot-toggle:hover {
+            transform: scale(1.1)
+        }
+
+        #chatbot-modal {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 360px;
+            max-width: calc(100vw - 48px);
+            height: 480px;
+            border-radius: var(--radius2);
+            background: rgba(7, 18, 15, .98);
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        #chatbot-modal.active {
+            display: flex
+        }
+
+        .chatbot-header {
+            padding: 16px;
+            background: rgba(34, 197, 94, .12);
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .chatbot-close {
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--muted)
+        }
+
+        .chatbot-close:hover {
+            color: var(--text)
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .chat-message {
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 80%;
+            font-size: 13px;
+            line-height: 1.5
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, rgba(34, 197, 94, .20), rgba(20, 184, 166, .15));
+            border: 1px solid rgba(34, 197, 94, .3)
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .10)
+        }
+
+        .chatbot-input-area {
+            padding: 12px;
+            border-top: 1px solid rgba(255, 255, 255, .10);
+            display: flex;
+            gap: 8px
+        }
+
+        #chatbot-input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .05);
+            color: var(--text);
+            font-size: 13px;
+            font-family: var(--font)
+        }
+
+        #chatbot-input:focus {
+            outline: none;
+            border-color: rgba(34, 197, 94, .4);
+            background: rgba(255, 255, 255, .07)
+        }
+
+        #chatbot-send {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, rgba(34, 197, 94, .22), rgba(20, 184, 166, .18));
+            border: 1px solid rgba(34, 197, 94, .4);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        #chatbot-send:hover {
+            background: linear-gradient(135deg, rgba(34, 197, 94, .30), rgba(20, 184, 166, .25))
+        }
+
+        @media (max-width:640px) {
+            #chatbot-modal {
+                bottom: 90px;
+                right: 12px;
+                height: 420px;
+                width: calc(100vw - 24px)
+            }
+
+            #chatbot-toggle {
+                bottom: 16px;
+                right: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blur-orb"></div>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="container">
+            <div class="row">
+                <div class="brandmark">
+                    <div class="logo" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 12a7 7 0 1 1-7-7" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                            <path d="M12 3h7v7" stroke="white" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        Green Life
+                        <div style="font-size:12px;color:rgba(255,255,255,.65);font-weight:650; margin-top:1px">
+                            Chiqindisiz kelajak
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="nav" aria-label="Bo‘limlar">
+                    <a href="#muammo">Muammo</a>
+                    <a href="#yechim">Yechim</a>
+                    <a href="#ishlaydi">Qanday ishlaydi</a>
+                    <a href="#nega-biz">Nega biz</a>
+                    <a href="#jamoa">Jamoa</a>
+                    <a href="#roadmap">Yo‘l xaritasi</a>
+                    <a href="#demo">Demo</a>
+                </nav>
+
+                <div class="cta">
+                    <button class="menu-toggle" id="menuOpen" aria-label="Menu" style="display: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <a class="btn" href="#demo" title="Demo bo‘limiga o‘tish">
+                        <span>🎬 Demo</span>
+                    </a>
+                    <a class="btn primary" href="#contact" title="Aloqa">
+                        <span>🚀 Hamkorlik</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-mobile" id="navMobile">
+        <div class="close-menu" id="menuClose">&times;</div>
+        <a href="#muammo">Muammo</a>
+        <a href="#yechim">Yechim</a>
+        <a href="#ishlaydi">Qanday ishlaydi</a>
+        <a href="#nega-biz">Nega biz</a>
+        <a href="#jamoa">Jamoa</a>
+        <a href="#roadmap">Yo‘l xaritasi</a>
+        <a href="#demo">Demo</a>
+    </div>
+
+    <!-- Hero -->
+    <main class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-card reveal">
+                    <div class="pill"><span class="dot"></span> Milliy qadriyat + Zamonaviy texnologiya</div>
+                    <h1>Chiqindisiz kelajak — <span style="color:rgba(34,197,94,.95)">isrof qilmaslik</span> madaniyati
+                        bilan </h1>
+                    <p class="sub">
+                        Green Life — O‘zbekistonda maishiy chiqindilarni <b>manbada saralash</b> orqali
+                        poligon yukini kamaytiradi, ikkilamchi xomashyoni iqtisodiyotga qaytaradi.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn primary" href="#ishlaydi">✅ Qanday ishlaydi</a>
+                        <a class="btn" href="#muammo">📌 Muammo statistikasi</a>
+                        <a class="btn" href="#roadmap">🗺️ Roadmap</a>
+                    </div>
+
+                    <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px">
+                        <span class="tag"><span class="mini-dot" style="background:var(--brand)"></span> 7 toifa
+                            saralash</span>
+                        <span class="tag"><span class="mini-dot" style="background:var(--brand2)"></span>
+                            Bio-paketlar</span>
+                        <span class="tag"><span class="mini-dot" style="background:var(--warn)"></span> Logistika &
+                            monitoring</span>
+                    </div>
+                </div>
+
+                <div class="hero-mini">
+                    <div class="hero-card reveal" style="padding:16px">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+                            <div>
+                                <div class="kicker">2025 (taqdimot uchun)</div>
+                                <h2 style="margin:6px 0 0">Asosiy raqamlar</h2>
+                                <p class="lead" style="margin-top:6px">Matnni kam, vizualni ko‘p qildik.</p>
+                            </div>
+                            <div class="pill" title="Animatsiya scroll bilan ishlaydi">
+                                <span class="dot"></span> Live counters
+                            </div>
+                        </div>
+
+                        <div class="stats" style="margin-top:12px">
+                            <div class="stat">
+                                <div class="ico" aria-hidden="true">🧺</div>
+                                <div>
+                                    <b><span class="count" data-target="20000">0</span> tonna/kun</b>
+                                    <span>O‘rtacha 30-35 ming tonna maishiy chiqindi</span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="ico" aria-hidden="true">📦</div>
+                                <div>
+                                    <b><span class="count" data-target="15000000">0</span> tonna/yil</b>
+                                    <span>Yiliga 14 mln tonna </span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="ico" aria-hidden="true">♻️</div>
+                                <div>
+                                    <b><span class="count" data-target="6">0</span>% qayta ishlash</b>
+                                    <span>Hozircha 5–6% (past ko‘rsatkich)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+                            <span class="kbd">Tip:</span>
+                            <span style="color:var(--muted); font-size:13px; line-height:1.5">
+                                Shu raqamlarni slayd/infografikada ham ishlating.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="muammo">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">1. MUAMMO</div>
+                        <h2>Maishiy chiqindilar — resurs, ammo yo‘qolyapti</h2>
+                        <p class="lead">
+                            Saralanmagan chiqindi ichida qayta ishlanadigan xomashyo ham, organik o‘g‘it/biogaz
+                            bo‘ladigan resurs ham aralashib ketadi —
+                            natijada qayta ishlash qiyinlashadi va tabiat ifloslanadi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card col-4 reveal">
+                        <div style="width:100%; height:180px; border-radius:16px; overflow:hidden; margin-bottom:14px;">
+                            <img src="problem_waste.png" alt="Chiqindi muammosi"
+                                style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="tag"><span class="mini-dot" style="background:var(--warn)"></span> Katta hajm</div>
+                        <ul class="list">
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div>
+                                    <b>Kunlik chiqindi</b>
+                                    <div class="muted">O‘rtacha 30-40 ming tonna</div>
+                                </div>
+                            </li>
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div>
+                                    <b>Yillik chiqindi</b>
+                                    <div class="muted">14 mln tonna</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card col-4 reveal">
+                        <div class="tag"><span class="mini-dot" style="background:var(--danger)"></span> Past qayta
+                            ishlash</div>
+                        <ul class="list">
+                            <li class="li">
+                                <div class="tick"
+                                    style="background:rgba(251,113,133,.14); border-color:rgba(251,113,133,.35)">!</div>
+                                <div>
+                                    <b>Atigi 5–6%</b>
+                                    <div class="muted">Qolgan qismi poligonlarga ketadi</div>
+                                </div>
+                            </li>
+                            <li class="li">
+                                <div class="tick"
+                                    style="background:rgba(251,113,133,.14); border-color:rgba(251,113,133,.35)">!</div>
+                                <div>
+                                    <b>Ifloslanish</b>
+                                    <div class="muted">Tuproq, suv va havo zarar ko‘radi</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card col-4 reveal">
+                        <div class="tag"><span class="mini-dot" style="background:var(--brand2)"></span> Resurs isrofi
+                        </div>
+                        <ul class="list">
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div>
+                                    <b>Ikkilamchi xomashyo</b>
+                                    <div class="muted">Plastik, shisha, metall yo‘qoladi</div>
+                                </div>
+                            </li>
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div>
+                                    <b>Organik resurs</b>
+                                    <div class="muted">O‘g‘it/biogaz bo‘lishi mumkin edi</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="yechim">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">2. YECHIM</div>
+                        <h2>“Manbada saralash” — milliy eco-tizim</h2>
+                        <p class="lead">
+                            Biz shunchaki texnologiya emas: “isrof qilmaslik” qadriyatini raqamli monitoring va oddiy
+                            bio-paketlar bilan
+                            zamonaviy tizimga aylantiramiz.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card col-6 reveal">
+                        <div style="width:100%; height:220px; border-radius:16px; overflow:hidden; margin-bottom:14px;">
+                            <img src="solution_categories.png" alt="7 toifa saralash"
+                                style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <h3 style="margin:0 0 6px">🏠 Xonadonda saralash</h3>
+                        <p class="muted" style="margin:0; line-height:1.7">
+                            Chiqindilar uyda 7 toifaga ajratiladi. Bu qayta ishlashni osonlashtiradi, poligonga
+                            ketadigan ulushni kamaytiradi.
+                        </p>
+                        <div style="margin-top:12px" class="cats">
+                            <div class="cat">
+                                <div class="swatch" style="background:#60a5fa"></div>
+                                <b>Plastik</b><span>baklashka, idish</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#fbbf24"></div>
+                                <b>Qog‘oz</b><span>quti, gazeta</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#a78bfa"></div>
+                                <b>Shisha</b><span>banka, butilka</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#94a3b8"></div>
+                                <b>Metall</b><span>konserva, alyum.</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#fb7185"></div>
+                                <b>Tekstil</b><span>eski kiyim</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#22c55e"></div>
+                                <b>Organik</b><span>po‘choq, qoldiq</span>
+                            </div>
+                            <div class="cat">
+                                <div class="swatch" style="background:#f97316"></div>
+                                <b>Qolgan</b><span>qayta ishlanmas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card col-6 reveal">
+                        <h3 style="margin:0 0 6px">🧪 Bio-paketlar strategiyasi</h3>
+                        <p class="muted" style="margin:0; line-height:1.7">
+                            Qimmat “aqlli quti”lar o‘rniga: arzon, biologik parchalanadigan, rang bilan ajratilgan
+                            paketlar — tez joriy etiladi.
+                        </p>
+                        <ul class="list">
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div><b>Oson odat</b>
+                                    <div class="muted">Har bir toifa uchun rangli paket</div>
+                                </div>
+                            </li>
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div><b>Tez start</b>
+                                    <div class="muted">Boshlang‘ich bosqichda kam xarajat</div>
+                                </div>
+                            </li>
+                            <li class="li">
+                                <div class="tick">✓</div>
+                                <div><b>Monitoring</b>
+                                    <div class="muted">Web-platforma orqali nazorat va hisobot</div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="card"
+                            style="margin-top:12px; background:rgba(34,197,94,.08); border-color:rgba(34,197,94,.22)">
+                            <b>🎯 Maqsad:</b>
+                            <span class="muted">Organik → chorva/biogaz, qattiq chiqindi → zavod/qabul punktlari.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ishlaydi">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">3. QANDAY ISHLAYDI</div>
+                        <h2>Oddiy 3 qadamli jarayon</h2>
+                        <p class="lead">Aholi uchun tushunarli: saralash → yig‘ish/logistika → natija.</p>
+                    </div>
+                </div>
+
+                <div class="steps">
+                    <div class="step reveal">
+                        <div style="width:100%; height:180px; border-radius:16px; overflow:hidden; margin-bottom:12px;">
+                            <img src="step1_sorting.png" alt="Saralash"
+                                style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="num">1</div>
+                        <h3>🧺 Saralash (7 toifa)</h3>
+                        <p>Har bir xonadon chiqindini rangli paketlarda toifalarga ajratadi. Qayta ishlash sifati keskin
+                            oshadi.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div style="width:100%; height:180px; border-radius:16px; overflow:hidden; margin-bottom:12px;">
+                            <img src="step2_collection.png" alt="Yig'ish"
+                                style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="num">2</div>
+                        <h3>🚚 Yig‘ish & logistika</h3>
+                        <p>Organik chiqindi chorva/biogaz tomon, qattiq chiqindi esa qabul punktlari yoki zavodlarga
+                            yo‘naltiriladi.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div style="width:100%; height:180px; border-radius:16px; overflow:hidden; margin-bottom:12px;">
+                            <img src="step3_result.png" alt="Natija" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="num">3</div>
+                        <h3>🌿 Natija</h3>
+                        <p>Poligon yuklari kamayadi, ikkilamchi xomashyo qaytadi, tabiat tozalanadi. Jamiyatda “uvol”
+                            madaniyati mustahkamlanadi.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="nega-biz">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">4. NEGA BIZ</div>
+                        <h2>O‘zbekistonga mos, real va tez joriy qilinadigan model</h2>
+                        <p class="lead">Yevropani ko‘chirib qo‘ymaymiz — mentalitet va infratuzilmaga moslaymiz.</p>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card col-4 reveal">
+                        <h3 style="margin:0 0 6px">🧠 Madaniy moslashuv</h3>
+                        <p class="muted" style="margin:0; line-height:1.7">
+                            Qo‘ni-qo‘shnichilik va “isrof qilmaslik” qadriyatini tizimning asosiga qo‘ydik.
+                        </p>
+                    </div>
+                    <div class="card col-4 reveal">
+                        <h3 style="margin:0 0 6px">💸 Samarali yondashuv</h3>
+                        <p class="muted" style="margin:0; line-height:1.7">
+                            Bio-paketlar — arzon, ommabop, tez tarqaladi. Keyin bosqichma-bosqich raqamlashtirish.
+                        </p>
+                    </div>
+                    <div class="card col-4 reveal">
+                        <h3 style="margin:0 0 6px">🖥️ Texnologiya</h3>
+                        <p class="muted" style="margin:0; line-height:1.7">
+                            Web-platforma: jarayonni kuzatish, statistik hisobot, mahalla kesimida monitoring.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jamoa">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">5. JAMOA</div>
+                        <h2>Kichik, ammo maqsadli</h2>
+                        <p class="lead">Ismlarini o‘zingiznikiga almashtiring.</p>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card col-6 reveal">
+                        <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+                            <div class="status"
+                                style="background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.22)">PM</div>
+                            <div>
+                                <h3 style="margin:0">Shukrillayeva Dilrozbegim</h3>
+                                <div class="muted">Project Manager & Idea Owner</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:12px">
+                            <b style="font-size:13px">Ko'nikmalar:</b>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px">
+                                <span class="tag" style="font-size:11px; padding:6px 8px">Strategiya</span>
+                                <span class="tag" style="font-size:11px; padding:6px 8px">Biznes model</span>
+                                <span class="tag" style="font-size:11px; padding:6px 8px">Loyiha boshqaruv</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:12px">
+                            <b style="font-size:13px">Vazifalar:</b>
+                            <ul class="list" style="margin-top:6px; gap:6px">
+                                <li class="li" style="padding:8px">
+                                    <div class="tick">✓</div>
+                                    <div style="font-size:13px">Strategiya va yo'l xaritasi</div>
+                                </li>
+                                <li class="li" style="padding:8px">
+                                    <div class="tick">✓</div>
+                                    <div style="font-size:13px">Hamkorlar va logistika</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="display:flex; gap:8px; flex-wrap:wrap">
+                            <a class="btn" href="#" style="font-size:12px; padding:8px 10px"
+                                onclick="alert('GitHub: github.com/username'); return false;">💻 GitHub</a>
+                            <a class="btn" href="#" style="font-size:12px; padding:8px 10px"
+                                onclick="alert('LinkedIn: linkedin.com/in/username'); return false;">👔 LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <div class="card col-6 reveal">
+                        <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+                            <div class="status"
+                                style="background:rgba(20,184,166,.12); border-color:rgba(20,184,166,.22)">DEV</div>
+                            <div>
+                                <h3 style="margin:0">Patxullayev Asliddin</h3>
+                                <div class="muted">Full-Stack Developer</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:12px">
+                            <b style="font-size:13px">Ko'nikmalar:</b>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px">
+                                <span class="tag" style="font-size:11px; padding:6px 8px">HTML/CSS/JS</span>
+                                <span class="tag" style="font-size:11px; padding:6px 8px">UI/UX dizayn</span>
+                                <span class="tag" style="font-size:11px; padding:6px 8px">API Integration</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:12px">
+                            <b style="font-size:13px">Vazifalar:</b>
+                            <ul class="list" style="margin-top:6px; gap:6px">
+                                <li class="li" style="padding:8px">
+                                    <div class="tick">✓</div>
+                                    <div style="font-size:13px">Web platforma va dizayn</div>
+                                </li>
+                                <li class="li" style="padding:8px">
+                                    <div class="tick">✓</div>
+                                    <div style="font-size:13px">Monitoring va statistika</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="display:flex; gap:8px; flex-wrap:wrap">
+                            <a class="btn" href="#" style="font-size:12px; padding:8px 10px"
+                                onclick="alert('GitHub: github.com/developer'); return false;">💻 GitHub</a>
+                            <a class="btn" href="#" style="font-size:12px; padding:8px 10px"
+                                onclick="alert('LinkedIn: linkedin.com/in/developer'); return false;">👔 LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roadmap">
+                <div class="section-head">
+                    <div>
+                        <!-- 8. Roadmap -->
+                        <section id="roadmap" class="section">
+                            <div class="container">
+                                <h2 class="section-title">Yo‘l Xaritasi</h2>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="dot"></div>
+                                        <h3>Idea</h3>
+                                        <p>Konseptsiya va bozor tahlili.</p>
+                                    </div>
+                                    <div class="timeline-item active">
+                                        <div class="dot"></div>
+                                        <h2> Prototype</h2>
+                                        <p>Web platforma ishlab chiqilmoqda.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="dot"></div>
+                                        <h3>MVP</h3>
+                                        <p>1 mahalla pilot loyihasi.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="dot"></div>
+                                        <h3>Launch</h3>
+                                        <p>Tuman darajasida ishga tushirish.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="dot"></div>
+                                        <h3>Scale</h3>
+                                        <p>AI, API integratsiyasi va ekotizim.</p>
+                                    </div>
+                                </div>
+                                <div class="kpi-box">
+                                    <h2>KPI Maqsadlari:</h2>
+                                    <p>Saralash foizi, Qayta ishlash hajmi, Poligon yuklamasini kamaytirish.</p>
+                                </div>
+                            </div>
+                        </section>
+
+
+                        <section id="demo">
+                            <div class="section-head">
+                                <div>
+                                    <div class="kicker">7. DEMO SAHIFA</div>
+                                    <h2>1–3 daqiqalik demo video ssenariysi</h2>
+                                    <p class="lead">Videoni shu yerga qo‘shsangiz, hackathon pitch juda kuchli chiqadi.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="demo">
+                                <div class="video-box reveal">
+                                    <div class="hint">
+                                        <div class="play" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <path d="M10 8l6 4-6 4V8z" fill="white" />
+                                            </svg>
+                                        </div>
+                                        <b>Video joyi (keyin qo‘shasiz)</b>
+                                        <div style="margin-top:8px">
+                                            <span class="muted">
+                                                Hozircha “placeholder”. Keyin:
+                                                <span class="kbd">&lt;video controls src="demo.mp4"&gt;</span>
+                                                yoki YouTube iframe qo‘ying.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card reveal">
+                                    <h3 style="margin:0 0 8px">📽️ Demo ichida nimalar bo‘lsin?</h3>
+                                    <ul class="list">
+                                        <li class="li">
+                                            <div class="tick">1</div>
+                                            <div><b>7 xil chiqindi</b>
+                                                <div class="muted">Oq fon/toza stol ustida ko‘rsating</div>
+                                            </div>
+                                        </li>
+                                        <li class="li">
+                                            <div class="tick">2</div>
+                                            <div><b>Paketlarga joylash</b>
+                                                <div class="muted">Rangli paketlar bilan “simulyatsiya”</div>
+                                            </div>
+                                        </li>
+                                        <li class="li">
+                                            <div class="tick">3</div>
+                                            <div><b>Sxema</b>
+                                                <div class="muted">Organik → Sigir/Biogaz, Plastik → Zavod</div>
+                                            </div>
+                                        </li>
+                                    </ul>
+
+                                    <div class="card" style="margin-top:12px">
+                                        <b>Tavsif matni:</b>
+                                        <div class="muted" style="margin-top:6px; line-height:1.7">
+                                            “Ushbu demoda biz uy sharoitida chiqindilarni saralash qanchalik oson
+                                            ekanligini
+                                            va bu jarayon qanday qilib katta ekologik o‘zgarishga sabab bo‘lishini
+                                            ko‘rsatamiz.”
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="contact">
+                            <div class="section-head">
+                                <div>
+                                    <div class="kicker">ALOQA</div>
+                                    <h2>Hamkorlik uchun</h2>
+                                    <p class="lead">Pitch’da kontaktni aniq qoldiring (telegram/email).</p>
+                                </div>
+                            </div>
+
+                            <div class="cards">
+                                <div class="card col-12 reveal"
+                                    style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap">
+                                    <div>
+                                        <b>Green Life</b>
+                                        <div class="muted" style="margin-top:4px">Mahalla → saralash → logistika →
+                                            resurs qaytishi
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap">
+                                        <a class="btn" href="#"
+                                            onclick="alert('Telegram: @username (o‘zingiznikiga almashtiring)'); return false;">📩
+                                            Telegram</a>
+                                        <a class="btn primary" href="#"
+                                            onclick="alert('Email: example@mail.com (o‘zingiznikiga almashtiring)'); return false;">✉️
+                                            Email</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <footer>
+                            <div class="container">
+                                <div class="footer-row">
+                                    <div>© <span id="year"></span> Green Life. All rights reserved.</div>
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap">
+                                        <span class="tag"><span class="mini-dot" style="background:var(--brand)"></span>
+                                            Green +
+                                            White UI</span>
+                                        <span class="tag"><span class="mini-dot"
+                                                style="background:var(--brand2)"></span> Minimal
+                                            infografika</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+                    </div>
+    </main>
+
+    <script>
+        // Smooth anchor scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const id = a.getAttribute('href');
+                const el = document.querySelector(id);
+                if (!el) return;
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('show');
+            });
+        }, { threshold: .12 });
+
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Animated counters (once)
+        const fmt = (n) => {
+            if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + " mln";
+            if (n >= 10000) return Math.round(n / 1000) + "k";
+            return n.toString();
+        };
+
+        const counterIO = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                const el = en.target;
+                const target = Number(el.dataset.target || 0);
+                const isPercent = target <= 100;
+                const duration = 1100;
+                const start = performance.now();
+                const from = 0;
+
+                const tick = (t) => {
+                    const p = Math.min(1, (t - start) / duration);
+                    const v = Math.floor(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+                    el.textContent = isPercent ? v : fmt(v);
+                    if (p < 1) requestAnimationFrame(tick);
+                    else el.textContent = isPercent ? target : fmt(target);
+                };
+                requestAnimationFrame(tick);
+                counterIO.unobserve(el);
+            });
+        }, { threshold: .35 });
+
+        document.querySelectorAll('.count').forEach(el => counterIO.observe(el));
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Logic
+        const menuOpen = document.getElementById('menuOpen');
+        const menuClose = document.getElementById('menuClose');
+        const navMobile = document.getElementById('navMobile');
+        const mobileLinks = navMobile.querySelectorAll('a');
+
+        const toggleMenu = (show) => {
+            navMobile.classList.toggle('active', show);
+            document.body.style.overflow = show ? 'hidden' : '';
+        };
+
+        menuOpen.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMenu(false));
+        });
+    </script>
+
+    <!-- Splash Screen -->
+    <style>
+        #splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #FDFBF7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+
+        #splash-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-content {
+            text-align: center;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+
+        .splash-grid {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .big-g {
+            font-size: 120px;
+            font-weight: 700;
+            line-height: 1;
+            color: #1e3a29;
+            /* Dark Green */
+        }
+
+        .splash-text-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .green-text {
+            font-size: 40px;
+            font-style: italic;
+            font-weight: 400;
+            color: #22c55e;
+            line-height: 1;
+        }
+
+        .save-our {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            color: #555;
+        }
+
+        .splash-url {
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .life-text {
+            font-size: 90px;
+            font-weight: 700;
+            color: #1e3a29;
+            margin-left: 20px;
+            line-height: 1;
+        }
+
+        .leaf-img {
+            position: absolute;
+            width: 80px;
+            top: 10px;
+            left: 20px;
+            transform: rotate(-15deg);
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Butterflies */
+        .butterfly {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            z-index: 10000;
+            pointer-events: none;
+        }
+    </style>
+
+    <div id="splash-overlay" onclick="enterSite()">
+        <div class="splash-content">
+            <!-- Layout based on user request:
+                G
+                reen
+                save our
+                https://GreenLife.uz
+                Life
+                G
+            -->
+            <div class="splash-grid">
+                <div class="big-g">G</div>
+                <div class="splash-text-col">
+                    <div class="green-text">reen</div>
+                    <div class="save-our">save our</div>
+                    <div class="splash-url">https://GreenLife.uz</div>
+                </div>
+                <!-- Wait, user wrote "Life" then "G" again? Or is "GreenLife" split? 
+                     User input:
+                     G
+                     reen
+                     ...
+                     Life
+                     G
+                     
+                     Maybe they meant a big G at the end? Or maybe G is for Green and Life?
+                     "GreenLife" -> G reen Life
+                     I will stick to a nice GreenLife layout.
+                -->
+                <div style="display:flex; align-items:baseline;">
+                    <span class="life-text">Life</span>
+                </div>
+            </div>
+            <!-- The second G might be a typo or a closing G? I will omit for now to make it look like "GreenLife" unless user insists. 
+                  Actually, looking at the user input again:
+                  G
+                  reen
+                  ...
+                  Life
+                  G
+                  shunday
+                  
+                  Maybe they meant a big G at the end? Or maybe G is for Green and Life?
+                  "GreenLife" -> G reen Life
+                  I will stick to a nice GreenLife layout.
+             -->
+
+            <!-- Adding Leaf behind G -->
+            <svg class="leaf-img" viewBox="0 0 24 24" fill="#4ade80">
+                <path
+                    d="M12 2L4.5 9C3.5 10 3 11.5 3 13C3 17 6 20 10 21C11 21.2 12 21 12 21C12 21 13 21.2 14 21C18 20 21 17 21 13C21 11.5 20.5 10 19.5 9L12 2Z" />
+            </svg>
+        </div>
+
+        <div style="margin-top: 40px; font-size: 12px; color: #888; animation: pulse 2s infinite;">
+            Davom etish uchun istalgan tugmani bosing
+        </div>
+
+    </div>
+
+    <script>
+        function enterSite() {
+            const overlay = document.getElementById('splash-overlay');
+            overlay.classList.add('hidden');
+            // Remove from DOM after transition to avoid clicks
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 800);
+        }
+
+        document.addEventListener('keydown', enterSite);
+
+        // Simple butterflies effect
+        function createButterfly() {
+            const b = document.createElement('div');
+            b.classList.add('butterfly');
+            b.innerHTML = `<svg viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 3c-1.5 0-3 1.5-3 3 0 2 1.5 3 3 3s3-1 3-3c0-1.5-1.5-3-3-3zm0 6c-2.5 0-5 2.5-5 5 0 3.5 2.5 6 5 6s5-2.5 5-6c0-2.5-2.5-5-5-5z"/></svg>`; // Simplified
+
+            // Random position
+            const overlay = document.getElementById('splash-overlay');
+            if (overlay.classList.contains('hidden')) return;
+
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.top = Math.random() * 100 + 'vh';
+            b.style.transform = `scale(${0.5 + Math.random()})`;
+
+            overlay.appendChild(b);
+
+            // Animate
+            const anim = b.animate([
+                { transform: 'translate(0,0) rotate(0deg)' },
+                { transform: `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: 3000 + Math.random() * 2000,
+                iterations: 1
+            });
+
+            anim.onfinish = () => b.remove();
+        }
+
+        setInterval(createButterfly, 800);
+    </script>
+</body>
+
+</html>
+<!-- Chatbot -->
+<div id="chatbot-toggle">💬</div>
+<div id="chatbot-modal">
+    <div class="chatbot-header">
+        <span>🌿 Green Life AI</span>
+        <span class="chatbot-close" id="chatbot-close">&times;</span>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Savol bering..." />
+        <button id="chatbot-send">📤</button>
+    </div>
+</div>
+<script src="chatbot.js"></script>
